@@ -1,0 +1,33 @@
+N = 4
+
+board = [[0 for i in range(N)] for j in range(N)]
+
+cols = [False] * N
+left_diag = [False] * (2 * N - 1)
+right_diag = [False] * (2 * N - 1)
+
+def solve(row):
+    if row == N:
+        for r in board:
+            print(r)
+        return True
+
+    for col in range(N):
+        if not cols[col] and not left_diag[row - col + N - 1] and not right_diag[row + col]:
+
+            board[row][col] = 1
+            cols[col] = True
+            left_diag[row - col + N - 1] = True
+            right_diag[row + col] = True
+
+            if solve(row + 1):
+                return True
+
+            board[row][col] = 0
+            cols[col] = False
+            left_diag[row - col + N - 1] = False
+            right_diag[row + col] = False
+
+    return False
+
+solve(0)
